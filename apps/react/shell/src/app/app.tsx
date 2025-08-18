@@ -1,4 +1,5 @@
 import { createTheme, ThemeProvider } from '@mui/material';
+import { lazy } from 'react';
 import { Provider } from 'react-redux';
 import { createBrowserRouter, RouteObject, RouterProvider } from 'react-router';
 import { storeManager } from 'store/Store';
@@ -8,6 +9,10 @@ import SuspenseWithSkeleton from './components/SuspenseWithSkeleton';
 import LayoutDrawerAppBar from './layouts/LayoutDrawerAppBar';
 
 const store = storeManager.initializeStore();
+
+// Lazy components
+const Login = lazy(() => import('login/Module'));
+const ProtectedRoutes = lazy(() => import('login/ProtectedRoutes'));
 
 const routes: RouteObject[] = [
   {
@@ -19,14 +24,17 @@ const routes: RouteObject[] = [
     path: '/login/*',
     element: (
       <SuspenseWithSkeleton>
-        <span role="img" aria-label="construction">
-          🚧
-        </span>
+        <Login />
       </SuspenseWithSkeleton>
     ),
     errorElement: <RemoteModuleErrorBoundary />,
   },
   {
+    element: (
+      <SuspenseWithSkeleton>
+        <ProtectedRoutes />
+      </SuspenseWithSkeleton>
+    ),
     errorElement: <RouteErrorBoundary />,
     children: [
       {

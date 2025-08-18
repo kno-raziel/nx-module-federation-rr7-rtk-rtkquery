@@ -28,7 +28,10 @@ const prodConfig: ModuleFederationConfig = {
    *   ['app2', 'http://example.com/path/to/app2/remoteEntry.js'],
    * ]
    */
-  remotes: [['store', './store/remoteEntry.js']],
+  remotes: [
+    ['store', './store/remoteEntry.js'],
+    ['login', './login/remoteEntry.js'],
+  ],
 };
 
 export default {
