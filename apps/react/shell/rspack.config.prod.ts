@@ -28,13 +28,14 @@ const prodConfig: ModuleFederationConfig = {
    *   ['app2', 'http://example.com/path/to/app2/remoteEntry.js'],
    * ]
    */
-  remotes: [],
+  remotes: [['store', './store/remoteEntry.js']],
 };
 
 export default {
   output: {
     path: join(__dirname, '../../../dist'),
     publicPath: 'auto',
+    clean: false,
   },
   devServer: {
     port: 4200,

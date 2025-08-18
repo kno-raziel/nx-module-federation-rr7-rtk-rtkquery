@@ -5,6 +5,12 @@
   "references": [
     {
       "path": "./apps/react/shell"
+    },
+    {
+      "path": "./apps/react/store"
+    },
+    {
+      "path": "./apps/react/login"
     }
   ]
 }

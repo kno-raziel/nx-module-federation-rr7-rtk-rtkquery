@@ -1,9 +1,13 @@
 import { createTheme, ThemeProvider } from '@mui/material';
+import { Provider } from 'react-redux';
 import { createBrowserRouter, RouteObject, RouterProvider } from 'react-router';
+import { storeManager } from 'store/Store';
 import RemoteModuleErrorBoundary from './components/RemoteModuleErrorBoundary';
 import RouteErrorBoundary from './components/RouteErrorBoundary';
 import SuspenseWithSkeleton from './components/SuspenseWithSkeleton';
 import LayoutDrawerAppBar from './layouts/LayoutDrawerAppBar';
+
+const store = storeManager.initializeStore();
 
 const routes: RouteObject[] = [
   {
@@ -95,9 +99,11 @@ const router = createBrowserRouter(routes, {});
 
 export function App() {
   return (
-    <ThemeProvider theme={createTheme()}>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <Provider store={store}>
+      <ThemeProvider theme={createTheme()}>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </Provider>
   );
 }
 

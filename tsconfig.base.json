@@ -17,6 +17,14 @@
     "strict": true,
     "target": "es2022",
     "customConditions": ["development"],
-    "baseUrl": "."
+    "baseUrl": ".",
+    "paths": {
+      "login/Module": ["apps/react/login/src/remote-entry.ts"],
+      "store/Hooks": ["apps/react/store/src/app/store/hooks.ts"],
+      "store/Store": ["apps/react/store/src/app/store/index.ts"],
+      "store/WithAsyncSlice": [
+        "apps/react/store/src/app/components/WithAsyncSlice.tsx"
+      ]
+    }
   }
 }
