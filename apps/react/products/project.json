@@ -1,0 +1,23 @@
+{
+  "name": "products",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/react/products/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "serve": {
+      "options": {
+        "port": 4203
+      },
+      "dependsOn": ["typecheck", "store:serve", "shell:serve"]
+    },
+    "build": {
+      "dependsOn": ["^build", "typecheck"],
+      "configurations": {
+        "production": {
+          "config": "rspack.config.prod.ts"
+        }
+      }
+    }
+  }
+}

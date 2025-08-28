@@ -31,6 +31,7 @@ const prodConfig: ModuleFederationConfig = {
   remotes: [
     ['store', './store/remoteEntry.js'],
     ['login', './login/remoteEntry.js'],
+    ['products', './products/remoteEntry.js'],
   ],
 };
 

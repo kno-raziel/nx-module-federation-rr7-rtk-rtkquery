@@ -3,6 +3,9 @@
   "include": [],
   "references": [
     {
+      "path": "../products"
+    },
+    {
       "path": "../login"
     },
     {

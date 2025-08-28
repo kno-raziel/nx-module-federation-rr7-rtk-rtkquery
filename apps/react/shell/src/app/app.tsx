@@ -13,6 +13,7 @@ const store = storeManager.initializeStore();
 // Lazy components
 const Login = lazy(() => import('login/Module'));
 const ProtectedRoutes = lazy(() => import('login/ProtectedRoutes'));
+const Products = lazy(() => import('products/Module'));
 
 const routes: RouteObject[] = [
   {
@@ -44,9 +45,7 @@ const routes: RouteObject[] = [
             index: true,
             element: (
               <SuspenseWithSkeleton>
-                <span role="img" aria-label="construction">
-                  🚧
-                </span>
+                <Products />
               </SuspenseWithSkeleton>
             ),
           },

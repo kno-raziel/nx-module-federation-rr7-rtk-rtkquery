@@ -33,6 +33,9 @@
   "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"],
   "references": [
     {
+      "path": "../products/tsconfig.app.json"
+    },
+    {
       "path": "../login/tsconfig.app.json"
     },
     {
